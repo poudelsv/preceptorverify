@@ -151,3 +151,31 @@ PreceptorVerify
 │
 └── database/
     └── PostgreSQL schema for providers, licenses, boards, logs, and reports
+
+
+User / Frontend
+      ↓
+FastAPI REST API
+      ↓
+Service Layer
+      ↓
+PostgreSQL Database
+      ↓
+License Records / Scrape Logs / Reports
+
+---------------------------------
+Future Architect
+
+State Board Websites
+      ↓
+Scrapers / APIs / OCR
+      ↓
+Celery + Redis Jobs
+      ↓
+Normalization Layer
+      ↓
+PostgreSQL
+      ↓
+FastAPI Search API
+      ↓
+React Frontend + AI Assistant
