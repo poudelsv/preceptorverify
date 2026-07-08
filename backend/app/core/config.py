@@ -1,6 +1,6 @@
 from functools import lru_cache
 
-from pydantic_setting import BaseSettings, SettingsConfigDict
+from pydantic_settings import BaseSettings, SettingsConfigDict
 
 class Setting(BaseSettings):
     app_name : str = "PreceptorVerify API"
@@ -14,5 +14,5 @@ class Setting(BaseSettings):
     )
 
 @lru_cache
-def get_settings() -> Settings:
-    return Settings()
+def get_settings() -> Setting:
+    return Setting()

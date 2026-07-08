@@ -4,10 +4,14 @@ venv/
 env/
 backend/.venv/
 
+# Node / frontend dependencies
+node_modules/
+frontend/node_modules/
+
 # Python cache files
 _pycache_/
-a.py[cod]
-a.pyo
+*.py[cod]
+*.pyo
 
 # Environment variables and secrets
 .env
