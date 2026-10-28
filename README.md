@@ -1,181 +1,72 @@
 # PreceptorVerify
 
-## AI-Powered Medical License Verification Platform
+A simple path to official nursing and physician license-verification resources
+for all 50 U.S. states and the District of Columbia.
 
-PreceptorVerify is a full-stack, AI-powered medical license verification platform designed to centralize provider license searches across U.S. state licensing boards.
+## Working initial version
 
-Instead of manually checking separate state board websites, PreceptorVerify aims to provide one unified system for searching, verifying, monitoring, and reporting medical professional license data.
+- Select profession (RN, LPN/LVN, APRN/NP or physician MD), issuing state and source.
+- Open official state board resources, Nursys QuickConfirm and Texas-specific
+  nursing and physician lookup pages.
+- Separate RN and practical/vocational boards where applicable.
+- Copy a link that preserves the chosen profession, state and source.
+- Use the NCSBN/FSMB directory fallback if a board link has moved.
+- Responsive keyboard-accessible interface with clear source references.
 
-> Built as a data engineering, backend engineering, and AI portfolio project.
+This release is a resource directory, not an automated verification service.
+It does not generate, store or assert clinician license status. Most state
+resources are board websites with their own verification links. Availability and
+coverage vary. Always review the current record and notices on the official site.
 
----
+Embedding is supported in the UI only for individually approved sources. Every
+current source opens externally because both permission and working cross-origin
+embedding have not been established. We do not bypass frame restrictions or
+copy Nursys data. The external link stays available even for future embedded sources.
 
-## What Problem Does This Solve?
+## Run locally
 
-Healthcare programs, nursing schools, hospitals, and credentialing teams often need to verify medical licenses across many different state board websites.
+Use Node.js 22.12+ (Node 24 LTS recommended) and npm.
 
-That process is usually:
+```sh
+npm --prefix frontend ci
+npm run dev
+```
 
-- Manual
-- Repetitive
-- Time-consuming
-- Spread across many state systems
-- Difficult to audit
-- Hard to scale for bulk verification
+Open the local URL printed by Vite. No backend, database, API key or account is
+required for this directory release.
 
-PreceptorVerify is designed to solve this by creating a centralized verification platform with automated data ingestion, normalized license records, AI-assisted search, and compliance-ready reporting.
+```sh
+npm test
+npm run build
+```
 
----
+The build is in `frontend/dist`. Serve that directory through an HTTPS static
+host. `.openai/hosting.json` contains the existing Sites project binding.
 
-## Core Features
+## Existing backend preserved
 
-- Unified license search by provider name, license number, state, profession, status, and expiration date
-- FastAPI backend with modular REST API architecture
-- PostgreSQL database design for providers, licenses, state boards, scrape logs, reports, and alerts
-- Async SQLAlchemy database foundation
-- Automated web scraping architecture for state licensing board data
-- Health check endpoint for service monitoring
-- Centralized backend configuration using environment-based settings
-- Planned AI-powered natural language search using RAG and vector search
-- Planned semantic provider deduplication using embeddings and pgvector
-- Planned bulk CSV verification and PDF audit reports
-- Planned data pipeline orchestration, validation, and observability layers
+The FastAPI root and `/health` endpoints, environment configuration and async
+SQLAlchemy/PostgreSQL foundation are unchanged. To run the backend separately,
+use Python 3.13+ and install the dependencies in `backend/pyproject.toml`, then
+run `uvicorn app.main:app --reload` from `backend/`.
 
----
+The static web deployment does not host the Python service. Provider search,
+automated ingestion, bulk verification, AI assistance, monitoring and reports
+remain future work, requiring appropriate official API/data permissions.
 
-## Tech Stack
+## Sources and maintenance
 
-### Backend
+Directory references were reviewed October 28, 2026:
 
-- Python
-- FastAPI
-- Uvicorn
-- SQLAlchemy Async ORM
-- Alembic
-- Pydantic Settings
+- [NCSBN nursing board directory](https://www.ncsbn.org/membership/us-members/contact-bon.page)
+- [FSMB medical board directory](https://www.fsmb.org/contact-a-state-medical-board)
+- [Nursys QuickConfirm terms](https://www.nursys.com/LQC/LQCTerms.aspx)
 
-### Database
+Refresh public nursing contact links with `python3 scripts/refresh_nursing_directory.py`
+from the repo root, then review the JSON diff and run the tests. The script
+requires curl and only reads directory/contact pages. Keep manually reviewed
+lookup links and profession-specific overrides in `frontend/src/data/resources.ts`.
+Medical sources have provenance and availability notes in `medical-boards.json`.
 
-- PostgreSQL
-- asyncpg
-- pgvector planned for semantic search and deduplication
-
-### Data Engineering
-
-- Playwright
-- BeautifulSoup
-- httpx
-- Celery
-- Redis
-- Apache Airflow
-- dbt
-- Great Expectations
-
-### AI and Search
-
-- Claude API
-- RAG
-- Embeddings
-- Vector search
-- Semantic matching
-- Provider deduplication
-
-### Future Big Data / Analytics Layer
-
-- Apache Spark
-- Trino
-- Delta Lake or Apache Iceberg
-- DataHub
-- Snowflake or BigQuery
-
-### DevOps
-
-- Git
-- GitHub
-- Docker
-- GitHub Actions
-- CI/CD planned
-
----
-
-## Current Build Status
-
-### Completed
-
-- Initialized full-stack project structure
-- Set up FastAPI backend
-- Added modular API route structure
-- Added root API endpoint
-- Added health check endpoint
-- Added centralized configuration layer
-- Added async SQLAlchemy database foundation
-- Added Git/GitHub version control workflow
-- Added technology roadmap for future data engineering and AI layers
-
-### In Progress
-
-- PostgreSQL schema design
-- Database models for providers and licenses
-- Alembic migrations
-- License search API endpoints
-- Seed data for MVP testing
-
-### Planned
-
-- State board scraping pipeline
-- Celery and Redis background jobs
-- Bulk CSV license verification
-- AI-powered natural language search
-- RAG assistant over license records
-- PDF verification reports
-- Expiration alerts
-- Data quality checks with Great Expectations
-- Pipeline orchestration with Airflow
-- Metadata and lineage tracking with DataHub
-
----
-
-## Project Architecture
-
-```text
-PreceptorVerify
-│
-├── frontend/
-│   └── React interface for search, filters, rosters, reports, and dashboards
-│
-├── backend/
-│   └── FastAPI service for API routes, database access, scrapers, and AI logic
-│
-├── docs/
-│   └── Architecture notes, technology roadmap, and project documentation
-│
-└── database/
-    └── PostgreSQL schema for providers, licenses, boards, logs, and reports
-
-
-User / Frontend
-      ↓
-FastAPI REST API
-      ↓
-Service Layer
-      ↓
-PostgreSQL Database
-      ↓
-License Records / Scrape Logs / Reports
-
----------------------------------
-Future Architect
-
-State Board Websites
-      ↓
-Scrapers / APIs / OCR
-      ↓
-Celery + Redis Jobs
-      ↓
-Normalization Layer
-      ↓
-PostgreSQL
-      ↓
-FastAPI Search API
-      ↓
-React Frontend + AI Assistant
+See [architecture and embedding policy](docs/architecture.md) for the repository
+assessment, implementation choices, known limits and future integration plan.

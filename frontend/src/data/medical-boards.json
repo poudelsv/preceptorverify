@@ -1,0 +1,308 @@
+[
+  {
+    "state": "AL",
+    "url": "https://www.albme.gov/",
+    "provenanceUrl": "https://www.fsmb.org/contact-a-state-medical-board",
+    "status": "page-reached"
+  },
+  {
+    "state": "AK",
+    "url": "https://www.commerce.alaska.gov/web/cbpl/ProfessionalLicensing/StateMedicalBoard.aspx",
+    "provenanceUrl": "https://www.fsmb.org/contact-a-state-medical-board",
+    "status": "page-reached"
+  },
+  {
+    "state": "AZ",
+    "url": "https://www.azmd.gov/",
+    "provenanceUrl": "https://www.fsmb.org/contact-a-state-medical-board",
+    "status": "page-reached"
+  },
+  {
+    "state": "AR",
+    "url": "https://armedicalboard.adh.arkansas.gov/",
+    "provenanceUrl": "https://www.fsmb.org/contact-a-state-medical-board",
+    "status": "page-reached"
+  },
+  {
+    "state": "CA",
+    "url": "https://www.mbc.ca.gov/",
+    "provenanceUrl": "https://www.fsmb.org/contact-a-state-medical-board",
+    "status": "page-reached"
+  },
+  {
+    "state": "CO",
+    "url": "https://dpo.colorado.gov/Medical",
+    "provenanceUrl": "https://www.fsmb.org/contact-a-state-medical-board",
+    "status": "directory-listed"
+  },
+  {
+    "state": "CT",
+    "url": "https://portal.ct.gov/DPH/Public-Health-Hearing-Office/Connecticut-Medical-Examining-Board/Connecticut-Medical-Examining-Board",
+    "provenanceUrl": "https://www.fsmb.org/contact-a-state-medical-board",
+    "status": "page-reached"
+  },
+  {
+    "state": "DE",
+    "url": "https://dpr.delaware.gov/boards/medicalpractice/",
+    "provenanceUrl": "https://www.fsmb.org/contact-a-state-medical-board",
+    "status": "page-reached"
+  },
+  {
+    "state": "DC",
+    "url": "https://dchealth.dc.gov/bomed",
+    "provenanceUrl": "https://www.fsmb.org/contact-a-state-medical-board",
+    "status": "page-reached"
+  },
+  {
+    "state": "FL",
+    "url": "https://www.flboardofmedicine.gov/",
+    "provenanceUrl": "https://www.fsmb.org/contact-a-state-medical-board",
+    "status": "directory-listed"
+  },
+  {
+    "state": "GA",
+    "url": "https://medicalboard.georgia.gov/",
+    "provenanceUrl": "https://www.fsmb.org/contact-a-state-medical-board",
+    "status": "page-reached"
+  },
+  {
+    "state": "HI",
+    "url": "https://cca.hawaii.gov/pvl/boards/medical/",
+    "provenanceUrl": "https://www.fsmb.org/contact-a-state-medical-board",
+    "status": "page-reached"
+  },
+  {
+    "state": "ID",
+    "url": "https://dopl.idaho.gov/bom/",
+    "provenanceUrl": "https://www.fsmb.org/contact-a-state-medical-board",
+    "status": "page-reached"
+  },
+  {
+    "state": "IL",
+    "url": "https://idfpr.illinois.gov/profs/physicians.html",
+    "provenanceUrl": "https://www.fsmb.org/contact-a-state-medical-board",
+    "status": "page-reached"
+  },
+  {
+    "state": "IN",
+    "url": "https://www.in.gov/pla/professions/physicians-home/",
+    "provenanceUrl": "https://www.fsmb.org/contact-a-state-medical-board",
+    "status": "page-reached"
+  },
+  {
+    "state": "IA",
+    "url": "https://www.medicalboard.iowa.gov/",
+    "provenanceUrl": "https://www.fsmb.org/contact-a-state-medical-board",
+    "status": "directory-listed"
+  },
+  {
+    "state": "KS",
+    "url": "https://www.ksbha.ks.gov/",
+    "provenanceUrl": "https://www.fsmb.org/contact-a-state-medical-board",
+    "status": "directory-listed"
+  },
+  {
+    "state": "KY",
+    "url": "https://kbml.ky.gov/Pages/index.aspx",
+    "provenanceUrl": "https://www.fsmb.org/contact-a-state-medical-board",
+    "status": "page-reached"
+  },
+  {
+    "state": "LA",
+    "url": "https://www.lsbme.la.gov/",
+    "provenanceUrl": "https://www.fsmb.org/contact-a-state-medical-board",
+    "status": "page-reached"
+  },
+  {
+    "state": "ME",
+    "url": "https://www.maine.gov/md",
+    "provenanceUrl": "https://www.fsmb.org/contact-a-state-medical-board",
+    "status": "directory-listed"
+  },
+  {
+    "state": "MD",
+    "url": "https://www.mbp.state.md.us/",
+    "provenanceUrl": "https://www.fsmb.org/contact-a-state-medical-board",
+    "status": "page-reached"
+  },
+  {
+    "state": "MA",
+    "url": "https://www.mass.gov/orgs/board-of-registration-in-medicine",
+    "provenanceUrl": "https://www.fsmb.org/contact-a-state-medical-board",
+    "status": "directory-listed"
+  },
+  {
+    "state": "MI",
+    "url": "https://www.michigan.gov/lara/bureau-list/bpl/health/hp-lic-health-prof/medical",
+    "provenanceUrl": "https://www.fsmb.org/contact-a-state-medical-board",
+    "status": "page-reached"
+  },
+  {
+    "state": "MN",
+    "url": "https://mn.gov/boards/medical-practice/",
+    "provenanceUrl": "https://www.fsmb.org/contact-a-state-medical-board",
+    "status": "page-reached"
+  },
+  {
+    "state": "MS",
+    "url": "https://www.msbml.ms.gov/",
+    "provenanceUrl": "https://www.fsmb.org/contact-a-state-medical-board",
+    "status": "page-reached"
+  },
+  {
+    "state": "MO",
+    "url": "https://pr.mo.gov/healingarts.asp",
+    "provenanceUrl": "https://www.fsmb.org/contact-a-state-medical-board",
+    "status": "directory-listed"
+  },
+  {
+    "state": "MT",
+    "url": "https://boards.bsd.dli.mt.gov/medical-examiners/",
+    "provenanceUrl": "https://www.fsmb.org/contact-a-state-medical-board",
+    "status": "page-reached"
+  },
+  {
+    "state": "NE",
+    "url": "https://dhhs.ne.gov/licensure/pages/medicine-and-surgery.aspx",
+    "provenanceUrl": "https://www.fsmb.org/contact-a-state-medical-board",
+    "status": "page-reached"
+  },
+  {
+    "state": "NV",
+    "url": "https://medboard.nv.gov/",
+    "provenanceUrl": "https://www.fsmb.org/contact-a-state-medical-board",
+    "status": "page-reached"
+  },
+  {
+    "state": "NH",
+    "url": "https://www.oplc.nh.gov/board-medicine",
+    "provenanceUrl": "https://www.fsmb.org/contact-a-state-medical-board",
+    "status": "directory-listed"
+  },
+  {
+    "state": "NJ",
+    "url": "https://www.njconsumeraffairs.gov/bme/Pages/default.aspx",
+    "provenanceUrl": "https://www.fsmb.org/contact-a-state-medical-board",
+    "status": "directory-listed"
+  },
+  {
+    "state": "NM",
+    "url": "https://www.nmmb.state.nm.us/",
+    "provenanceUrl": "https://www.fsmb.org/contact-a-state-medical-board",
+    "status": "page-reached"
+  },
+  {
+    "state": "NY",
+    "url": "https://www.op.nysed.gov/professions-index/medicine",
+    "provenanceUrl": "https://www.fsmb.org/contact-a-state-medical-board",
+    "status": "page-reached"
+  },
+  {
+    "state": "NC",
+    "url": "https://www.ncmedboard.org/",
+    "provenanceUrl": "https://www.fsmb.org/contact-a-state-medical-board",
+    "status": "page-reached"
+  },
+  {
+    "state": "ND",
+    "url": "https://www.ndbom.org/",
+    "provenanceUrl": "https://www.fsmb.org/contact-a-state-medical-board",
+    "status": "directory-listed"
+  },
+  {
+    "state": "OH",
+    "url": "https://www.med.ohio.gov/",
+    "provenanceUrl": "https://www.fsmb.org/contact-a-state-medical-board",
+    "status": "directory-listed"
+  },
+  {
+    "state": "OK",
+    "url": "https://www.okmedicalboard.org/",
+    "provenanceUrl": "https://www.fsmb.org/contact-a-state-medical-board",
+    "status": "directory-listed"
+  },
+  {
+    "state": "OR",
+    "url": "https://www.oregon.gov/OMB/Pages/default.aspx",
+    "provenanceUrl": "https://www.fsmb.org/contact-a-state-medical-board",
+    "status": "page-reached"
+  },
+  {
+    "state": "PA",
+    "url": "https://www.dos.pa.gov/ProfessionalLicensing/BoardsCommissions/Medicine/Pages/default.aspx",
+    "provenanceUrl": "https://www.fsmb.org/contact-a-state-medical-board",
+    "status": "directory-listed"
+  },
+  {
+    "state": "RI",
+    "url": "https://health.ri.gov/licensing/physicians",
+    "provenanceUrl": "https://www.fsmb.org/contact-a-state-medical-board",
+    "status": "page-reached"
+  },
+  {
+    "state": "SC",
+    "url": "https://llr.sc.gov/med/",
+    "provenanceUrl": "https://www.fsmb.org/contact-a-state-medical-board",
+    "status": "page-reached"
+  },
+  {
+    "state": "SD",
+    "url": "https://www.sdbmoe.gov/",
+    "provenanceUrl": "https://www.fsmb.org/contact-a-state-medical-board",
+    "status": "page-reached"
+  },
+  {
+    "state": "TN",
+    "url": "https://www.tn.gov/content/tn/health/licensure/me.html",
+    "provenanceUrl": "https://www.tn.gov/content/tn/health/licensure/me.html",
+    "status": "page-reached"
+  },
+  {
+    "state": "TX",
+    "url": "https://www.tmb.texas.gov/",
+    "provenanceUrl": "https://www.fsmb.org/contact-a-state-medical-board",
+    "status": "page-reached"
+  },
+  {
+    "state": "UT",
+    "url": "https://commerce.utah.gov/dopl/physician-and-surgeon/",
+    "provenanceUrl": "https://www.fsmb.org/contact-a-state-medical-board",
+    "status": "page-reached"
+  },
+  {
+    "state": "VT",
+    "url": "https://www.healthvermont.gov/systems/board-medical-practice",
+    "provenanceUrl": "https://www.fsmb.org/contact-a-state-medical-board",
+    "status": "page-reached"
+  },
+  {
+    "state": "VA",
+    "url": "https://www.dhp.virginia.gov/Boards/Medicine/",
+    "provenanceUrl": "https://www.fsmb.org/contact-a-state-medical-board",
+    "status": "page-reached"
+  },
+  {
+    "state": "WA",
+    "url": "https://wmc.wa.gov/",
+    "provenanceUrl": "https://www.fsmb.org/contact-a-state-medical-board",
+    "status": "directory-listed"
+  },
+  {
+    "state": "WV",
+    "url": "https://wvbom.wv.gov/",
+    "provenanceUrl": "https://www.fsmb.org/contact-a-state-medical-board",
+    "status": "directory-listed"
+  },
+  {
+    "state": "WI",
+    "url": "https://dsps.wi.gov/a-z-boards-and-councils-list/meb/",
+    "provenanceUrl": "https://www.fsmb.org/contact-a-state-medical-board",
+    "status": "page-reached"
+  },
+  {
+    "state": "WY",
+    "url": "https://wyomedboard.wyo.gov/",
+    "provenanceUrl": "https://www.fsmb.org/contact-a-state-medical-board",
+    "status": "page-reached"
+  }
+]
