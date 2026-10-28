@@ -1,6 +1,7 @@
 {
   "name": "preceptorverify",
   "private": true,
+  "workspaces": ["frontend"],
   "scripts": {
     "dev": "npm --prefix frontend run dev",
     "build": "npm --prefix frontend run build && node scripts/prepare-static.mjs",

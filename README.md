@@ -35,7 +35,7 @@ copy Nursys data. The external link stays available even for future embedded sou
 Use Node.js 22.12+ (Node 24 LTS recommended) and npm.
 
 ```sh
-npm --prefix frontend ci
+npm ci
 npm run dev
 ```
 
