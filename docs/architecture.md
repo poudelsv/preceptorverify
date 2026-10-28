@@ -1,5 +1,31 @@
 # Initial application architecture
 
+## Multi-state and certification update
+
+The directory now opens with all 50 states and DC rather than defaulting the UI
+to Texas. Visitors can filter by state name or abbreviation and check multiple
+states. `readWorkspaceSelection` validates the multi-state URL representation,
+deduplicates states, caps restored filter text, and supports old single-state
+links. An empty state selection means all jurisdictions. `filterStates` combines
+the selected states with the text filter; empty matches provide a clear reset.
+Cards render in batches of 12 and the state matching is memoized. Each state card
+has its own source selector and official lookup link. A shared single-state
+search also retains the selected source.
+
+National certifications are a separate scope: AMCB CNM/CM, ANCC, NPCB/AANPCB,
+NCCPA PA-C and ABMS physician board certification. The national view does not
+pretend that a certification is state licensure or offer duplicate per-state
+certification searches. AMCB links to the certification directory discovered
+from its consumer page, with that page as the source/fallback. ANCC and NPCB
+resources are labeled as verification instructions because access, request
+routes and fees vary. ABMS distinguishes consumer search from professional
+primary-source verification. No terms are accepted or provider queries submitted
+automatically. State nursing/MD source coverage and the backend are preserved.
+
+Additional tests cover the all-state default, multi-state URL validation, filter
+intersection, legacy links, and national/state separation. Browser checks cover
+multiple-state selection, MD selection, AMCB, empty results and mobile layout.
+
 ## Existing project inspected
 
 The repository has React 19, TypeScript 6 and Vite 8 in `frontend/`, and

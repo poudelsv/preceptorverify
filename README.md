@@ -12,6 +12,13 @@ for all 50 U.S. states and the District of Columbia.
 - Copy a link that preserves the chosen profession, state and source.
 - Use the NCSBN/FSMB directory fallback if a board link has moved.
 - Responsive keyboard-accessible interface with clear source references.
+- All states are visible by default. Filter by state name/abbreviation, select
+  several states together, or clear the selection to return to all 50 states + DC.
+- National certification resources: AMCB (CNM/CM midwives), ANCC nursing,
+  NPCB/AANPCB nurse practitioners, NCCPA PA-C and ABMS physician board certification.
+  Request-based services are labeled as instructions rather than instant search.
+- Results load in groups of 12 to keep the all-state view manageable, and shared
+  search links preserve multiple selected states and the state-name filter.
 
 This release is a resource directory, not an automated verification service.
 It does not generate, store or assert clinician license status. Most state

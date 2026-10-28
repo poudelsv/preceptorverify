@@ -55,17 +55,63 @@ export const states = [
   ["WY", "Wyoming"],
 ] as const;
 export const professions = [
-  { id: "rn", label: "Registered nurse", short: "RN" },
-  { id: "pn", label: "Practical / vocational nurse", short: "LPN / LVN" },
-  { id: "aprn", label: "Advanced practice nurse", short: "APRN / NP" },
-  { id: "md", label: "Physician", short: "MD" },
+  { id: "rn", label: "Registered nurse", short: "RN", scope: "state" },
+  {
+    id: "pn",
+    label: "Practical / vocational nurse",
+    short: "LPN / LVN",
+    scope: "state",
+  },
+  {
+    id: "aprn",
+    label: "Advanced practice nurse",
+    short: "APRN / NP",
+    scope: "state",
+  },
+  { id: "md", label: "Physician license", short: "MD", scope: "state" },
+  {
+    id: "certifications",
+    label: "Browse listed national certifications",
+    short: "All certifications",
+    scope: "national",
+  },
+  {
+    id: "amcb",
+    label: "Midwife certification — AMCB",
+    short: "CNM / CM",
+    scope: "national",
+  },
+  {
+    id: "ancc",
+    label: "Nursing certification — ANCC",
+    short: "ANCC",
+    scope: "national",
+  },
+  {
+    id: "aanpcb",
+    label: "NP certification — NPCB / AANPCB",
+    short: "NP certification",
+    scope: "national",
+  },
+  {
+    id: "nccpa",
+    label: "Physician assistant certification — NCCPA",
+    short: "PA-C",
+    scope: "national",
+  },
+  {
+    id: "abms",
+    label: "Physician board certification — ABMS",
+    short: "ABMS",
+    scope: "national",
+  },
 ] as const;
 export type Profession = (typeof professions)[number]["id"];
 export type Resource = {
   id: string;
   name: string;
   url: string;
-  kind: "lookup" | "board" | "directory";
+  kind: "lookup" | "board" | "directory" | "guidance";
   description: string;
   provenanceUrl: string;
   reviewedOn: string;
@@ -96,10 +142,75 @@ const nursys: Resource = {
       "Complete the terms and any employer certification directly on Nursys. PreceptorVerify does not access or copy its license records.",
   },
 };
+export const certifications: Resource[] = [
+  {
+    id: "amcb",
+    name: "AMCB — Verify a Midwife",
+    kind: "lookup",
+    url: "https://ams.amcbmidwife.org/amcbssa/f?p=AMCBSSA:17800",
+    provenanceUrl: "https://www.amcbmidwife.org/for-consumers",
+    reviewedOn: "2026-10-28",
+    embedding: external,
+    description:
+      "Check Certified Nurse-Midwife (CNM) or Certified Midwife (CM) certification using AMCB’s Verify a Midwife link. This is national certification; check state practice authorization separately. AMCB does not verify the CPM credential.",
+  },
+  {
+    id: "ancc",
+    name: "ANCC — Certification verification",
+    kind: "guidance",
+    url: "https://www.nursingworld.org/certification/our-certifications/verification/",
+    provenanceUrl:
+      "https://www.nursingworld.org/certification/our-certifications/verification/",
+    reviewedOn: "2026-10-28",
+    embedding: external,
+    description:
+      "Official ANCC verification instructions for nursing and nurse practitioner certifications. Public inquiries go through ANCC Customer Care; requests and fees depend on the requester. This is not a public instant-search database.",
+  },
+  {
+    id: "nccpa",
+    name: "NCCPA — Verify PA-C",
+    kind: "lookup",
+    url: "https://portal.nccpa.net/verifypac",
+    provenanceUrl: "https://portal.nccpa.net/verifypac",
+    reviewedOn: "2026-10-28",
+    embedding: external,
+    description:
+      "Official physician assistant board-certification lookup, including reportable NCCPA disciplinary actions. PA certification is separate from the state license.",
+  },
+  {
+    id: "aanpcb",
+    name: "NPCB / AANPCB — NP certification verification",
+    kind: "guidance",
+    url: "https://www.aanpcert.org/verify",
+    provenanceUrl: "https://www.aanpcert.org/verify",
+    reviewedOn: "2026-10-28",
+    embedding: external,
+    description:
+      "Official nurse practitioner certification verification services from the certification board at aanpcert.org. Choose the appropriate employer, state-board or general-public verification route. Employer verification may require a certification number and payment; follow the current instructions.",
+  },
+  {
+    id: "abms",
+    name: "ABMS — Certification Matters",
+    kind: "lookup",
+    url: "https://www.certificationmatters.org/find-my-doctor/",
+    provenanceUrl: "https://www.certificationmatters.org/faqs/",
+    reviewedOn: "2026-10-28",
+    embedding: external,
+    description:
+      "Consumer physician board-certification search for ABMS member boards. For professional credentialing or official verification reports, follow the site’s ABMS Solutions guidance. Board certification is separate from medical licensure.",
+  },
+];
+export function isNational(profession: Profession) {
+  return professions.find((p) => p.id === profession)?.scope === "national";
+}
 export function getResources(
   profession: Profession,
   state: string,
 ): Resource[] {
+  if (isNational(profession))
+    return profession === "certifications"
+      ? certifications
+      : certifications.filter((r) => r.id === profession);
   const name = states.find(([code]) => code === state)?.[1];
   if (!name) return [];
   if (profession === "md") {
@@ -208,4 +319,32 @@ export function readSelection(search: string) {
   const source =
     resources.find((r) => r.id === params.get("source"))?.id ?? resources[0].id;
   return { profession, state, source };
+}
+
+export function readWorkspaceSelection(search: string) {
+  const params = new URLSearchParams(search);
+  const profession =
+    professions.find((p) => p.id === params.get("profession"))?.id ?? "rn";
+  const rawStates = params.has("states")
+    ? params.get("states")
+    : params.get("state");
+  const selectedStates = [...new Set((rawStates ?? "").split(","))].filter(
+    (code) => states.some(([state]) => state === code),
+  );
+  return {
+    profession,
+    selectedStates,
+    query: (params.get("q") ?? "").slice(0, 80),
+    source: params.get("source") ?? "",
+  };
+}
+export function filterStates(selectedStates: string[], query: string) {
+  const term = query.trim().toLowerCase();
+  return states.filter(
+    ([code, name]) =>
+      (!selectedStates.length || selectedStates.includes(code)) &&
+      (!term ||
+        name.toLowerCase().includes(term) ||
+        code.toLowerCase() === term),
+  );
 }

@@ -6,15 +6,23 @@ const server = await createServer({
   server: { middlewareMode: true, hmr: false, ws: false },
   appType: "custom",
 });
-const { states, professions, getResources, readSelection, canEmbed } =
-  await server.ssrLoadModule("/src/data/resources.ts");
+const {
+  states,
+  professions,
+  getResources,
+  readSelection,
+  canEmbed,
+  readWorkspaceSelection,
+  filterStates,
+  isNational,
+} = await server.ssrLoadModule("/src/data/resources.ts");
 after(() => server.close());
 
 test("all 50 states and DC have state-specific sources for each supported profession", () => {
   assert.equal(states.length, 51);
   assert.equal(new Set(states.map(([code]) => code)).size, 51);
   for (const [state] of states)
-    for (const profession of professions) {
+    for (const profession of professions.filter((p) => p.scope === "state")) {
       const sources = getResources(profession.id, state);
       assert.ok(
         sources.some((s) => s.id.startsWith(`${state}-`)),
@@ -28,6 +36,64 @@ test("all 50 states and DC have state-specific sources for each supported profes
         assert.equal(canEmbed(source), false);
       }
     }
+});
+test("the directory defaults to every state rather than Texas", () => {
+  const selection = readWorkspaceSelection("");
+  assert.deepEqual(selection.selectedStates, []);
+  assert.equal(
+    filterStates(selection.selectedStates, selection.query).length,
+    51,
+  );
+});
+test("multi-state URLs deduplicate, validate and preserve selected jurisdictions", () => {
+  const selection = readWorkspaceSelection(
+    "?profession=md&states=CA,TX,CA,XX,NY&q=",
+  );
+  assert.deepEqual(selection.selectedStates, ["CA", "TX", "NY"]);
+  assert.deepEqual(
+    filterStates(selection.selectedStates, "").map(([code]) => code),
+    ["CA", "NY", "TX"],
+  );
+  assert.equal(
+    readWorkspaceSelection("?state=TX&profession=md").selectedStates[0],
+    "TX",
+  );
+  assert.deepEqual(
+    readWorkspaceSelection("?states=all&state=TX").selectedStates,
+    [],
+  );
+});
+test("state-name and abbreviation filters intersect the selected states", () => {
+  assert.deepEqual(
+    filterStates([], "NY").map(([code]) => code),
+    ["NY"],
+  );
+  assert.deepEqual(
+    filterStates(["NY", "CA", "TX"], "new").map(([code]) => code),
+    ["NY"],
+  );
+  assert.equal(filterStates(["TX"], "California").length, 0);
+  assert.equal(filterStates([], "not-a-state").length, 0);
+});
+test("national certifications never become state license or Nursys results", () => {
+  for (const profession of professions.filter((p) => p.scope === "national")) {
+    assert.ok(isNational(profession.id));
+    const resources = getResources(profession.id, "");
+    assert.ok(resources.length);
+    assert.deepEqual(resources, getResources(profession.id, "TX"));
+    for (const resource of resources) {
+      assert.notEqual(resource.id, "nursys");
+      assert.match(resource.url, /^https:\/\//);
+      assert.equal(canEmbed(resource), false);
+    }
+  }
+  assert.equal(getResources("certifications", "").length, 5);
+  assert.match(
+    getResources("amcb", "")[0].url,
+    /^https:\/\/ams\.amcbmidwife\.org\//,
+  );
+  assert.match(getResources("amcb", "")[0].description, /CNM.*CM/);
+  assert.equal(getResources("ancc", "")[0].kind, "guidance");
 });
 test("practical nurses reach their own boards in split-board states", () => {
   for (const state of ["CA", "LA", "WV"]) {
