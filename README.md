@@ -40,7 +40,7 @@ npm test
 npm run build
 ```
 
-The build is in `frontend/dist`. Serve that directory through an HTTPS static
+The build is in `dist` (also retained in `frontend/dist`). Serve `dist` through an HTTPS static
 host. `.openai/hosting.json` contains the existing Sites project binding.
 
 ## Existing backend preserved

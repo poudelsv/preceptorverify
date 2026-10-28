@@ -71,9 +71,9 @@ this release; DO boards and additional professions need distinct source review.
 
 ## Deployment and next integration
 
-Build the existing React frontend into `frontend/dist` and serve it with a
-static HTTPS host. `.openai/hosting.json` binds the Sites deployment to that
-directory. The Python backend is retained in source but not hosted as part of the
+Build the existing React frontend into `frontend/dist`; the root build script
+copies its static output into `dist` for hosting. `.openai/hosting.json` binds
+the Sites deployment to `dist`. The Python backend is retained in source but not hosted as part of the
 static Site, and is not required for this release. No production database,
 credentials, connector access or paid APIs are needed.
 
