@@ -1,4 +1,6 @@
-# Initial application architecture
+# Application architecture
+
+The current protected application workspace and Worker storage architecture are documented in [application-workspace.md](application-workspace.md). The directory-only architecture below records the earlier release and its official-source design.
 
 ## Multi-state and certification update
 

@@ -1,0 +1,162 @@
+[
+  {
+    "id": "schedule_do_not_use",
+    "label": "Schedule - DO NOT USE",
+    "type": "text"
+  },
+  {
+    "id": "key",
+    "label": "Key",
+    "type": "text"
+  },
+  {
+    "id": "date_added",
+    "label": "Date Added",
+    "type": "text"
+  },
+  {
+    "id": "faculty_approval",
+    "label": "Faculty Approval",
+    "type": "text"
+  },
+  {
+    "id": "pending_information_for_faculty_approval",
+    "label": "Pending Information for Faculty Approval",
+    "type": "text"
+  },
+  {
+    "id": "faculty_denial",
+    "label": "Faculty Denial",
+    "type": "text"
+  },
+  {
+    "id": "agreement_status",
+    "label": "Agreement Status",
+    "type": "text"
+  },
+  {
+    "id": "processed",
+    "label": "Processed",
+    "type": "text"
+  },
+  {
+    "id": "scheduled",
+    "label": "Scheduled",
+    "type": "text"
+  },
+  {
+    "id": "ready_to_publish",
+    "label": "Ready to Publish",
+    "type": "text"
+  },
+  {
+    "id": "published",
+    "label": "Published",
+    "type": "text"
+  },
+  {
+    "id": "preceptor_email_for_welcome",
+    "label": "Preceptor Email for welcome",
+    "type": "text"
+  },
+  {
+    "id": "specialty",
+    "label": "Specialty",
+    "type": "text"
+  },
+  {
+    "id": "clinical",
+    "label": "Clinical",
+    "type": "text"
+  },
+  {
+    "id": "m_number",
+    "label": "M Number",
+    "type": "text"
+  },
+  {
+    "id": "student_name_last_first",
+    "label": "Student Name (Last, First)",
+    "type": "text"
+  },
+  {
+    "id": "preceptor_name_last_first_credentials",
+    "label": "Preceptor Name (Last, First, Credentials)",
+    "type": "text"
+  },
+  {
+    "id": "site_name",
+    "label": "Site Name",
+    "type": "text"
+  },
+  {
+    "id": "organization",
+    "label": "Organization",
+    "type": "text"
+  },
+  {
+    "id": "status",
+    "label": "Status",
+    "type": "text"
+  },
+  {
+    "id": "state",
+    "label": "State",
+    "type": "text"
+  },
+  {
+    "id": "site_contact_information",
+    "label": "Site Contact Information",
+    "type": "text"
+  },
+  {
+    "id": "state_authorization_completion",
+    "label": "State Authorization Completion",
+    "type": "text"
+  },
+  {
+    "id": "profession",
+    "label": "Profession",
+    "type": "text"
+  },
+  {
+    "id": "license_number",
+    "label": "License Number",
+    "type": "text"
+  },
+  {
+    "id": "license_expiration",
+    "label": "License Expiration",
+    "type": "text"
+  },
+  {
+    "id": "certification",
+    "label": "Certification",
+    "type": "text"
+  },
+  {
+    "id": "certification_number",
+    "label": "Certification Number",
+    "type": "text"
+  },
+  {
+    "id": "verification_status",
+    "label": "Official Verification",
+    "type": "text"
+  },
+  {
+    "id": "verification_source",
+    "label": "Official Source URL",
+    "type": "text"
+  },
+  {
+    "id": "verification_date",
+    "label": "Official Check Date",
+    "type": "text"
+  },
+  {
+    "id": "reviewer_notes",
+    "label": "Reviewer Notes",
+    "type": "text"
+  }
+]

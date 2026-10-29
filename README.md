@@ -3,7 +3,7 @@
 A simple path to official nursing and physician license-verification resources
 for all 50 U.S. states and the District of Columbia.
 
-## Working initial version
+## Application features
 
 - Select profession (RN, LPN/LVN, APRN/NP or physician MD), issuing state and source.
 - Open official state board resources, Nursys QuickConfirm and Texas-specific
@@ -20,8 +20,7 @@ for all 50 U.S. states and the District of Columbia.
 - Results load in groups of 12 to keep the all-state view manageable, and shared
   search links preserve multiple selected states and the state-name filter.
 
-This release is a resource directory, not an automated verification service.
-It does not generate, store or assert clinician license status. Most state
+The public lookup directory does not automatically verify clinician license status. The private workspace can record a reviewer’s official-source check, with a source URL and date. Most state
 resources are board websites with their own verification links. Availability and
 coverage vary. Always review the current record and notices on the official site.
 
@@ -39,16 +38,14 @@ npm ci
 npm run dev
 ```
 
-Open the local URL printed by Vite. No backend, database, API key or account is
-required for this directory release.
+Open the local URL printed by Vite to develop the public pages. The hosted application workspace uses sign-in and private cloud storage. For full local QA after building, run `node scripts/preview-workspace.mjs`; this uses synthetic identity and ephemeral data on loopback only.
 
 ```sh
 npm test
 npm run build
 ```
 
-The build is in `dist` (also retained in `frontend/dist`). Serve `dist` through an HTTPS static
-host. `.openai/hosting.json` contains the existing Sites project binding.
+The production build is a Worker at `dist/server/index.js`, with embedded frontend assets. `.openai/hosting.json` retains the existing Sites project and declares D1/R2 bindings. Publish through Sites so the database migrations and storage bindings are applied. The workspace build cannot be served as a static-only directory.
 
 ## Existing backend preserved
 
@@ -57,7 +54,7 @@ SQLAlchemy/PostgreSQL foundation are unchanged. To run the backend separately,
 use Python 3.13+ and install the dependencies in `backend/pyproject.toml`, then
 run `uvicorn app.main:app --reload` from `backend/`.
 
-The static web deployment does not host the Python service. Provider search,
+The Sites Worker deployment does not host the Python service. Provider search,
 automated ingestion, bulk verification, AI assistance, monitoring and reports
 remain future work, requiring appropriate official API/data permissions.
 
@@ -77,3 +74,16 @@ Medical sources have provenance and availability notes in `medical-boards.json`.
 
 See [architecture and embedding policy](docs/architecture.md) for the repository
 assessment, implementation choices, known limits and future integration plan.
+
+## Application and file workspace
+
+The app now includes Home, Find a License, Applications & Sheets, and Files.
+Sign-in is required for private semester records and application files. The
+workspace supports browser OCR, editable sheets, XLSX import/export, comments,
+review states, file previews, nested folders, and recoverable trash. It uses
+Sites D1/R2 storage and a Worker, while retaining the existing FastAPI source.
+
+See [workspace scope and operating notes](docs/application-workspace.md) for
+processing limits, account isolation, import behavior, and what the browser OCR
+release does and does not verify. Source contains the reference headers only,
+not the supplied student/preceptor records.
