@@ -1,3 +1,4 @@
+import PdfPreview from "./PdfPreview";
 import { useEffect, useMemo, useRef, useState } from "react";
 import {
   api,
@@ -1239,10 +1240,7 @@ export default function Workspace({
                 {activeFile && !activeFile.deleted ? (
                   <>
                     {activeFile.mime === "application/pdf" ? (
-                      <iframe
-                        title="Original application PDF"
-                        src={`/api/files/${activeFile.id}/content`}
-                      />
+                      <PdfPreview fileId={activeFile.id} />
                     ) : (
                       <img
                         alt="Original application"

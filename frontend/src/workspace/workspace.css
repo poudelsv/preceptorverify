@@ -933,3 +933,57 @@ button:disabled {
     gap: 10px;
   }
 }
+
+.pdf-viewer {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 0;
+  position: relative;
+  background: #dce1da;
+}
+.pdf-controls {
+  display: flex;
+  gap: 9px;
+  align-items: center;
+  justify-content: center;
+  padding: 10px;
+  background: #eaf0e8;
+  font-size: 11px;
+  flex-wrap: wrap;
+}
+.pdf-controls button {
+  border: 1px solid #bdcdbf;
+  border-radius: 4px;
+  background: #fff;
+  padding: 4px 9px;
+}
+.pdf-canvas-container {
+  overflow: auto;
+  min-height: 0;
+  flex: 1;
+  padding: 12px;
+}
+.pdf-canvas-container canvas {
+  display: block;
+  height: auto;
+  margin: 0 auto;
+  background: #fff;
+  max-width: none;
+  box-shadow: 0 2px 8px #1e34252b;
+}
+.pdf-error {
+  padding: 20px;
+  color: #984f3c;
+  font-size: 12px;
+}
+.pdf-progress {
+  position: absolute;
+  top: 60px;
+  left: 20px;
+  padding: 8px 12px;
+  border-radius: 5px;
+  background: #ffffffeb;
+  font-size: 11px;
+  z-index: 1;
+}
