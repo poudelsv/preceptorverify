@@ -111,6 +111,9 @@ export default function Workspace({
     authenticated: boolean;
     email: string | null;
     storage: boolean;
+    signInUrl?: string;
+    signOutUrl?: string;
+    selfHosted?: boolean;
   } | null>(null);
   const [semesters, setSemesters] = useState<Semester[]>([]),
     [semesterId, setSemesterId] = useState("");
@@ -619,9 +622,9 @@ export default function Workspace({
           <a
             className="primary-button"
             target="_top"
-            href={`/signin-with-chatgpt?return_to=${encodeURIComponent(filesOnly ? "/files" : "/applications")}`}
+            href={`${session.signInUrl || "/signin-with-chatgpt"}?return_to=${encodeURIComponent(filesOnly ? "/files" : "/applications")}`}
           >
-            Sign in with ChatGPT →
+            {session.selfHosted ? "Sign in →" : "Sign in with ChatGPT →"}
           </a>
           <a href="/find-license">Browse public license resources</a>
         </section>
@@ -645,7 +648,10 @@ export default function Workspace({
         </div>
         <div className="account-note">
           {session.email}
-          <a target="_top" href="/signout-with-chatgpt?return_to=/">
+          <a
+            target="_top"
+            href={session.signOutUrl || "/signout-with-chatgpt?return_to=/"}
+          >
             Sign out
           </a>
         </div>

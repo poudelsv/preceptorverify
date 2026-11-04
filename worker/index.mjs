@@ -119,6 +119,11 @@ export async function handleRequest(request, env) {
       authenticated: !!owner,
       email: owner ? request.headers.get("oai-authenticated-user-email") : null,
       storage: !!env.DB && !!env.BUCKET,
+      signInUrl: env.SELF_HOSTED ? "/login" : "/signin-with-chatgpt",
+      signOutUrl: env.SELF_HOSTED
+        ? "/logout"
+        : "/signout-with-chatgpt?return_to=/",
+      selfHosted: !!env.SELF_HOSTED,
     });
   if (!owner) fail(401, "Sign in to access your private workspace.");
   if (!env.DB || !env.BUCKET)

@@ -29,6 +29,20 @@ current source opens externally because both permission and working cross-origin
 embedding have not been established. We do not bypass frame restrictions or
 copy Nursys data. The external link stays available even for future embedded sources.
 
+## Host on your own Mac (no ChatGPT hosting)
+
+The complete application can now run with persistent SQLite storage, local document files, and independent password accounts. See [the macOS setup and free sharing guide](docs/self-hosting-macos.md).
+
+```sh
+npm ci
+npm run build
+cp .env.example .env
+npm run selfhost:user -- your-email@example.com
+npm start
+```
+
+Use Node.js 24 LTS or newer for the self-hosted server. The guide covers a free HTTPS link through Tailscale Funnel, automatic startup, backups, and accounts. No data from the hosted workspace is migrated automatically.
+
 ## Run locally
 
 Use Node.js 22.12+ (Node 24 LTS recommended) and npm.

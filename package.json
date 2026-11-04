@@ -7,8 +7,12 @@
   "scripts": {
     "dev": "npm --prefix frontend run dev",
     "build": "npm --prefix frontend run build && node scripts/build-worker.mjs",
-    "test": "npm --prefix frontend test && node --test worker/tests/*.test.mjs",
-    "db:generate": "drizzle-kit generate"
+    "test": "npm --prefix frontend test && node --test worker/tests/*.test.mjs && npm run test:selfhost",
+    "db:generate": "drizzle-kit generate",
+    "start": "node --env-file-if-exists=.env selfhost/server.mjs",
+    "selfhost:user": "node --env-file-if-exists=.env selfhost/user.mjs",
+    "selfhost:install": "node selfhost/install-macos.mjs",
+    "test:selfhost": "node --test selfhost/tests/*.test.mjs"
   },
   "devDependencies": {
     "drizzle-kit": "^0.31.11"
