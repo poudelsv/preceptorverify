@@ -1,7 +1,5 @@
 # Run PreceptorVerify on your always-on Mac
 
-This version needs no ChatGPT hosting, cloud database, paid AI API, or Docker. It uses Node.js 24+, SQLite, and local file storage. Browser OCR and the existing public directory still work. Accounts have separate private workspaces; team co-editing is not implemented.
-
 ## 1. Install and start locally
 
 On the Mac that will host it, install Node.js 24 LTS from https://nodejs.org/ and Git if needed (macOS may offer Command Line Tools when you first use Git).
