@@ -35,7 +35,7 @@ _pycache_/
 dist/
 build/
 # Private self-hosted records, sessions, documents and backups
-data/
-backups/
+/data/
+/backups/
 *.sqlite-wal
 *.sqlite-shm

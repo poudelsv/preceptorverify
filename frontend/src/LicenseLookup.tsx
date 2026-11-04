@@ -61,18 +61,53 @@ function SourceCard({
         </label>
       )}
       <h4>{resource.name}</h4>
+      {resource.searchMode && (
+        <p className="lookup-access">
+          {(
+            {
+              search: "Direct search",
+              portal: "Interactive search portal",
+              terms: "Terms before search",
+              notice: "Interim board notice",
+              signin: "Sign-in required",
+              request: "Paid verification request",
+            } as Record<string, string>
+          )[resource.searchMode] || "Official search"}
+        </p>
+      )}
       <p className="resource-description">{resource.description}</p>
+      {resource.reviewNote && (
+        <p className="lookup-review-note">{resource.reviewNote}</p>
+      )}
       <a
         className="primary-button"
         href={resource.url}
         target="_blank"
         rel="noopener noreferrer"
       >
-        {resource.kind === "guidance"
-          ? "View verification instructions"
-          : "Open official lookup"}{" "}
+        {resource.searchMode === "signin"
+          ? "Open verification portal"
+          : resource.searchMode === "request"
+            ? "Open verification request"
+            : resource.kind === "directory"
+              ? "Open official directory"
+              : resource.kind === "board"
+                ? "Open board website"
+                : resource.kind === "guidance"
+                  ? "View verification instructions"
+                  : "Open official lookup"}{" "}
         ↗
       </a>
+      {resource.searchMode && (
+        <a
+          className="lookup-fallback"
+          href={resource.provenanceUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Official reference / help if search fails ↗
+        </a>
+      )}
       <a
         className="domain"
         href={resource.url}
@@ -445,10 +480,10 @@ function App() {
             )}
             <div className="truth-note directory-note">
               <p>
-                Complete the provider search on the official source. Some links
-                open a board’s website; follow its verification link.
-                Availability and coverage vary. No license or certification
-                status is inferred here.
+                Lookup buttons open the official search form or its required
+                entry portal. Terms, sign-in and interim board notices are
+                labeled. Select the profession on shared state portals. No
+                license or certification status is inferred here.
               </p>
             </div>
           </section>

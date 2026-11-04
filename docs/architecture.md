@@ -1,3 +1,7 @@
+# Current lookup routing
+
+The November 4, 2026 update replaces board-homepage defaults with the direct search catalogue in `frontend/src/data/direct-lookups.json`. See [lookup audit](lookup-audit.md) for current links, required entry steps, source provenance and review limitations. The assessment below describes the original directory release; its homepage and static-hosting sections are historical. Self-hosting uses the persistent server described in [the macOS guide](self-hosting-macos.md).
+
 # Application architecture
 
 The current protected application workspace and Worker storage architecture are documented in [application-workspace.md](application-workspace.md). The directory-only architecture below records the earlier release and its official-source design.

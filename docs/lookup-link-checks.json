@@ -1,0 +1,735 @@
+{
+  "checkedOn": "2026-11-04",
+  "method": "Unauthenticated GET of blank entry pages; no searches submitted, terms accepted, CAPTCHA solved or records accessed. HTTP 200 and form-element counts do not establish a functioning search. Official-source links and browser findings are recorded in the catalogue and audit notes.",
+  "checks": [
+    {
+      "url": "https://aca-prod.accela.com/MILARA/GeneralProperty/PropertyLookUp.aspx?isLicensee=Y&TabName=APO",
+      "httpStatus": 200,
+      "finalUrl": "https://aca-prod.accela.com/MILARA/GeneralProperty/PropertyLookUp.aspx?isLicensee=Y&TabName=APO",
+      "title": "Accela Citizen Access",
+      "formElements": 20,
+      "automatedAccessBlocked": false,
+      "error": null
+    },
+    {
+      "url": "https://amanda-portal.idph.state.ia.us/ibm/portal/#/license/license_query",
+      "httpStatus": 200,
+      "finalUrl": "https://amanda-portal.idph.state.ia.us/ibm/portal/#/license/license_query",
+      "title": "Iowa Board",
+      "formElements": 0,
+      "automatedAccessBlocked": false,
+      "error": null
+    },
+    {
+      "url": "https://ams.amcbmidwife.org/amcbssa/f?p=AMCBSSA:17800",
+      "httpStatus": 200,
+      "finalUrl": "https://ams.amcbmidwife.org/amcbssa/f?p=AMCBSSA:17800",
+      "title": "Certification Directory",
+      "formElements": 44,
+      "automatedAccessBlocked": false,
+      "error": null
+    },
+    {
+      "url": "https://apps2.colorado.gov/dora/licensing/Lookup/LicenseLookup.aspx",
+      "httpStatus": 200,
+      "finalUrl": "https://apps2.colorado.gov/dora/licensing/Lookup/LicenseLookup.aspx",
+      "title": "Colorado Division of Professions and Occupations Online Services",
+      "formElements": 23,
+      "automatedAccessBlocked": false,
+      "error": null
+    },
+    {
+      "url": "https://armedicalboard.adh.arkansas.gov/public/verify/Default.aspx",
+      "httpStatus": 200,
+      "finalUrl": "https://armedicalboard.adh.arkansas.gov/public/verify/Default.aspx",
+      "title": "Arkansas State Medical Board",
+      "formElements": 10,
+      "automatedAccessBlocked": false,
+      "error": null
+    },
+    {
+      "url": "https://arsbn.boardsofnursing.org/licenselookup",
+      "httpStatus": 200,
+      "finalUrl": "https://arsbn.boardsofnursing.org/licenselookup",
+      "title": "",
+      "formElements": 0,
+      "automatedAccessBlocked": true,
+      "error": null
+    },
+    {
+      "url": "https://azbomv7prod.glsuite.us/ui/public?LicenseeSearch=",
+      "httpStatus": 403,
+      "finalUrl": "https://azbomv7prod.glsuite.us/ui/public?LicenseeSearch=",
+      "title": "Azure WAF",
+      "formElements": 0,
+      "automatedAccessBlocked": false,
+      "error": null
+    },
+    {
+      "url": "https://bmp.hlb.state.mn.us/#/onlineEntitySearch",
+      "httpStatus": 200,
+      "finalUrl": "https://bmp.hlb.state.mn.us/#/onlineEntitySearch",
+      "title": "Loading...",
+      "formElements": 0,
+      "automatedAccessBlocked": true,
+      "error": null
+    },
+    {
+      "url": "https://candidateportal.aanpcert.org/verification/select",
+      "httpStatus": 200,
+      "finalUrl": "https://candidateportal.aanpcert.org/verification/select",
+      "title": "Order Verification",
+      "formElements": 14,
+      "automatedAccessBlocked": false,
+      "error": null
+    },
+    {
+      "url": "https://certification.nursingworld.org/verify",
+      "httpStatus": 200,
+      "finalUrl": "https://ebiz.nursingworld.org/login",
+      "title": "Login",
+      "formElements": 8,
+      "automatedAccessBlocked": false,
+      "error": null
+    },
+    {
+      "url": "https://checkahealthlicense.mass.gov/search",
+      "httpStatus": 200,
+      "finalUrl": "https://checkahealthlicense.mass.gov/search",
+      "title": "DPH Check a License",
+      "formElements": 0,
+      "automatedAccessBlocked": false,
+      "error": null
+    },
+    {
+      "url": "https://dashboard.albme.gov/Verification/search.aspx",
+      "httpStatus": 200,
+      "finalUrl": "https://dashboard.albme.gov/Verification/search.aspx",
+      "title": "License Lookup | Alabama Board of Medical Examiners and Medical Licensure Commission",
+      "formElements": 16,
+      "automatedAccessBlocked": false,
+      "error": null
+    },
+    {
+      "url": "https://delpros.delaware.gov/OH_VerifyLicense",
+      "httpStatus": 200,
+      "finalUrl": "https://delpros.delaware.gov/OH_VerifyLicense",
+      "title": "License Look-Up",
+      "formElements": 21,
+      "automatedAccessBlocked": false,
+      "error": null
+    },
+    {
+      "url": "https://dhp.virginiainteractive.org/Lookup/Index",
+      "httpStatus": 200,
+      "finalUrl": "https://dhp.virginiainteractive.org/Lookup/Index",
+      "title": "License Lookup",
+      "formElements": 18,
+      "automatedAccessBlocked": false,
+      "error": null
+    },
+    {
+      "url": "https://dohenterprise.my.site.com/ver/s/",
+      "httpStatus": 200,
+      "finalUrl": "https://dohenterprise.my.site.com/ver/s/",
+      "title": "Verification",
+      "formElements": 0,
+      "automatedAccessBlocked": false,
+      "error": null
+    },
+    {
+      "url": "https://ebizws.mt.gov/PUBLICPORTAL/searchform?mylist=licenses",
+      "httpStatus": 200,
+      "finalUrl": "https://ebizws.mt.gov/PUBLICPORTAL/searchform?mylist=licenses",
+      "title": "Request Rejected",
+      "formElements": 0,
+      "automatedAccessBlocked": false,
+      "error": null
+    },
+    {
+      "url": "https://edopl.idaho.gov/OnlineServices/?link=PubSearch",
+      "httpStatus": 200,
+      "finalUrl": "https://edopl.idaho.gov/OnlineServices/",
+      "title": "Online Services",
+      "formElements": 0,
+      "automatedAccessBlocked": false,
+      "error": null
+    },
+    {
+      "url": "https://elicense.ohio.gov/oh_verifylicense",
+      "httpStatus": 200,
+      "finalUrl": "https://elicense.ohio.gov/oh_verifylicense",
+      "title": "",
+      "formElements": 0,
+      "automatedAccessBlocked": false,
+      "error": null
+    },
+    {
+      "url": "https://eservices.nysed.gov/professions/verification-search",
+      "httpStatus": 200,
+      "finalUrl": "https://eservices.nysed.gov/professions/verification-search",
+      "title": "Online Registration Renewal | Office of the Professions",
+      "formElements": 1,
+      "automatedAccessBlocked": false,
+      "error": null
+    },
+    {
+      "url": "https://findmydoctor.mass.gov/",
+      "httpStatus": 200,
+      "finalUrl": "https://findmydoctor.mass.gov/",
+      "title": "BORIM Find My Doctor",
+      "formElements": 0,
+      "automatedAccessBlocked": false,
+      "error": null
+    },
+    {
+      "url": "https://forms.nh.gov/licenseverification/",
+      "httpStatus": 403,
+      "finalUrl": "https://forms.nh.gov/licenseverification/",
+      "title": "Access Denied",
+      "formElements": 0,
+      "automatedAccessBlocked": true,
+      "error": null
+    },
+    {
+      "url": "https://gateway.licensure.msbn.ms.gov/Verification/search.aspx",
+      "httpStatus": 200,
+      "finalUrl": "https://gateway.licensure.msbn.ms.gov/Verification/search.aspx",
+      "title": "License Verification | Mississippi Board of Nursing",
+      "formElements": 13,
+      "automatedAccessBlocked": false,
+      "error": null
+    },
+    {
+      "url": "https://gateway.medicalboard.georgia.gov/verification/search.aspx",
+      "httpStatus": 200,
+      "finalUrl": "https://gateway.medicalboard.georgia.gov/verification/search.aspx",
+      "title": "License Verification | Georgia Composite Medical Board",
+      "formElements": 16,
+      "automatedAccessBlocked": false,
+      "error": null
+    },
+    {
+      "url": "https://gateway.msbml.ms.gov/verification/search.aspx",
+      "httpStatus": 200,
+      "finalUrl": "https://gateway.msbml.ms.gov/verification/search.aspx",
+      "title": "Licensee Lookup | Mississippi State Board of Medical Licensure",
+      "formElements": 15,
+      "automatedAccessBlocked": false,
+      "error": null
+    },
+    {
+      "url": "https://goals.sos.ga.gov/GASOSOneStop/s/licensee-search",
+      "httpStatus": 403,
+      "finalUrl": "https://goals.sos.ga.gov/GASOSOneStop/s/licensee-search",
+      "title": "Just a moment...",
+      "formElements": 0,
+      "automatedAccessBlocked": true,
+      "error": null
+    },
+    {
+      "url": "https://healthri.mylicense.com/verification/Search.aspx?facility=N",
+      "httpStatus": 200,
+      "finalUrl": "https://healthri.mylicense.com/verification/Search.aspx?facility=N",
+      "title": "Verification",
+      "formElements": 14,
+      "automatedAccessBlocked": false,
+      "error": null
+    },
+    {
+      "url": "https://internet.health.tn.gov/Licensure/",
+      "httpStatus": 403,
+      "finalUrl": "https://internet.health.tn.gov/Licensure/",
+      "title": "403 Forbidden",
+      "formElements": 0,
+      "automatedAccessBlocked": false,
+      "error": null
+    },
+    {
+      "url": "https://kybn.boardsofnursing.org/licenselookup",
+      "httpStatus": 200,
+      "finalUrl": "https://kybn.boardsofnursing.org/licenselookup",
+      "title": "",
+      "formElements": 0,
+      "automatedAccessBlocked": true,
+      "error": null
+    },
+    {
+      "url": "https://license.wi.gov/s/license-lookup",
+      "httpStatus": 403,
+      "finalUrl": "https://license.wi.gov/s/license-lookup",
+      "title": "Attention Required! | Cloudflare",
+      "formElements": 0,
+      "automatedAccessBlocked": true,
+      "error": null
+    },
+    {
+      "url": "https://lsbn.boardsofnursing.org/licenselookup",
+      "httpStatus": 200,
+      "finalUrl": "https://lsbn.boardsofnursing.org/licenselookup",
+      "title": "",
+      "formElements": 0,
+      "automatedAccessBlocked": true,
+      "error": null
+    },
+    {
+      "url": "https://mbn.hlb.state.mn.us/#/onlineEntitySearch",
+      "httpStatus": 200,
+      "finalUrl": "https://mbn.hlb.state.mn.us/#/onlineEntitySearch",
+      "title": "Loading...",
+      "formElements": 0,
+      "automatedAccessBlocked": true,
+      "error": null
+    },
+    {
+      "url": "https://mdchart.health.maryland.gov/CHART/s/license-lookup",
+      "httpStatus": 200,
+      "finalUrl": "https://mdchart.health.maryland.gov/CHART/s/license-lookup",
+      "title": "MDH Licensing",
+      "formElements": 0,
+      "automatedAccessBlocked": true,
+      "error": null
+    },
+    {
+      "url": "https://mopro.mo.gov/license/s/license-search",
+      "httpStatus": 200,
+      "finalUrl": "https://mopro.mo.gov/license/s/license-search",
+      "title": "MO DPR Licensing Portal",
+      "formElements": 0,
+      "automatedAccessBlocked": true,
+      "error": null
+    },
+    {
+      "url": "https://mqa-internet.doh.state.fl.us/MQASearchServices/HealthCareProviders",
+      "httpStatus": 200,
+      "finalUrl": "https://mqa-internet.doh.state.fl.us/MQASearchServices/HealthCareProviders",
+      "title": "FL DOH MQA Search Portal | License Verification",
+      "formElements": 12,
+      "automatedAccessBlocked": false,
+      "error": null
+    },
+    {
+      "url": "https://my.sdbmoe.gov/licensee_lookup_and_verification_empty_layout",
+      "httpStatus": 200,
+      "finalUrl": "https://my.sdbmoe.gov/licensee_lookup_and_verification_empty_layout",
+      "title": "",
+      "formElements": 0,
+      "automatedAccessBlocked": true,
+      "error": null
+    },
+    {
+      "url": "https://mylicense.in.gov/EVerification/Search.aspx",
+      "httpStatus": 200,
+      "finalUrl": "https://mylicense.in.gov/EVerification/Search.aspx",
+      "title": "Verification",
+      "formElements": 22,
+      "automatedAccessBlocked": false,
+      "error": null
+    },
+    {
+      "url": "https://mypvl.dcca.hawaii.gov/public-license-search/",
+      "httpStatus": 403,
+      "finalUrl": "https://mypvl.dcca.hawaii.gov/public-license-search/",
+      "title": "Attention Required! | Cloudflare",
+      "formElements": 0,
+      "automatedAccessBlocked": true,
+      "error": null
+    },
+    {
+      "url": "https://ndbon.boardsofnursing.org/licenselookup",
+      "httpStatus": 200,
+      "finalUrl": "https://ndbon.boardsofnursing.org/licenselookup",
+      "title": "",
+      "formElements": 0,
+      "automatedAccessBlocked": true,
+      "error": null
+    },
+    {
+      "url": "https://newjersey.mylicense.com/verification/Search.aspx",
+      "httpStatus": 503,
+      "finalUrl": "https://newjersey.mylicense.com/verification/Search.aspx",
+      "title": "",
+      "formElements": 0,
+      "automatedAccessBlocked": false,
+      "error": null
+    },
+    {
+      "url": "https://nmbn.boardsofnursing.org/licenselookup",
+      "httpStatus": 200,
+      "finalUrl": "https://nmbn.boardsofnursing.org/licenselookup",
+      "title": "",
+      "formElements": 0,
+      "automatedAccessBlocked": true,
+      "error": null
+    },
+    {
+      "url": "https://nmrldlpi.my.site.com/nmmb/s/searchlicense",
+      "httpStatus": 200,
+      "finalUrl": "https://nmrldlpi.my.site.com/nmmb/s/searchlicense",
+      "title": "New Mexico Medical Board",
+      "formElements": 0,
+      "automatedAccessBlocked": true,
+      "error": null
+    },
+    {
+      "url": "https://nsbme.us.thentiacloud.net/webs/nsbme/register/",
+      "httpStatus": 403,
+      "finalUrl": "https://nsbme.us.thentiacloud.net/webs/nsbme/register/",
+      "title": "403 Forbidden",
+      "formElements": 0,
+      "automatedAccessBlocked": false,
+      "error": null
+    },
+    {
+      "url": "https://nvbn.boardsofnursing.org/licenselookup",
+      "httpStatus": 200,
+      "finalUrl": "https://nvbn.boardsofnursing.org/licenselookup",
+      "title": "",
+      "formElements": 0,
+      "automatedAccessBlocked": true,
+      "error": null
+    },
+    {
+      "url": "https://okbn.boardsofnursing.org/licenselookup",
+      "httpStatus": 200,
+      "finalUrl": "https://okbn.boardsofnursing.org/licenselookup",
+      "title": "",
+      "formElements": 0,
+      "automatedAccessBlocked": true,
+      "error": null
+    },
+    {
+      "url": "https://omb.oregon.gov/search",
+      "httpStatus": 200,
+      "finalUrl": "https://omb.oregon.gov/search",
+      "title": "Applicant/Licensee Services",
+      "formElements": 0,
+      "automatedAccessBlocked": false,
+      "error": null
+    },
+    {
+      "url": "https://online-dfpr.micropact.com/lookup/licenselookup.aspx",
+      "httpStatus": 200,
+      "finalUrl": "https://online-dfpr.micropact.com/lookup/licenselookup.aspx",
+      "title": "eLicense Online",
+      "formElements": 21,
+      "automatedAccessBlocked": false,
+      "error": null
+    },
+    {
+      "url": "https://online.lasbme.org/#/verifylicense",
+      "httpStatus": 200,
+      "finalUrl": "https://online.lasbme.org/#/verifylicense",
+      "title": "{{BoardName}}",
+      "formElements": 0,
+      "automatedAccessBlocked": true,
+      "error": null
+    },
+    {
+      "url": "https://osbn.boardsofnursing.org/licenselookup",
+      "httpStatus": 200,
+      "finalUrl": "https://osbn.boardsofnursing.org/licenselookup",
+      "title": "",
+      "formElements": 0,
+      "automatedAccessBlocked": true,
+      "error": null
+    },
+    {
+      "url": "https://portal.egov.ksbn.ks.gov/verification/",
+      "httpStatus": 200,
+      "finalUrl": "https://portal.egov.ksbn.ks.gov/verification/",
+      "title": "Verification",
+      "formElements": 17,
+      "automatedAccessBlocked": false,
+      "error": null
+    },
+    {
+      "url": "https://portal.ncbon.com/licenseverification/search.aspx",
+      "httpStatus": 403,
+      "finalUrl": "https://portal.ncbon.com/licenseverification/search.aspx",
+      "title": "Attention Required! | Cloudflare",
+      "formElements": 0,
+      "automatedAccessBlocked": true,
+      "error": null
+    },
+    {
+      "url": "https://portal.nccpa.net/verifypac",
+      "httpStatus": 200,
+      "finalUrl": "https://portal.nccpa.net/verifypac",
+      "title": "NCCPA: Verify PA-C",
+      "formElements": 31,
+      "automatedAccessBlocked": true,
+      "error": null
+    },
+    {
+      "url": "https://portal.ncmedboard.org/verification/search.aspx",
+      "httpStatus": 200,
+      "finalUrl": "https://portal.ncmedboard.org/verification/search.aspx",
+      "title": "Licensee Search | North Carolina Medical Board",
+      "formElements": 17,
+      "automatedAccessBlocked": false,
+      "error": null
+    },
+    {
+      "url": "https://profile.tmb.state.tx.us/Search.aspx",
+      "httpStatus": 200,
+      "finalUrl": "https://profile.tmb.state.tx.us/Search.aspx",
+      "title": "Texas Medical Board",
+      "formElements": 10,
+      "automatedAccessBlocked": true,
+      "error": null
+    },
+    {
+      "url": "https://sdbon.boardsofnursing.org/licenselookup",
+      "httpStatus": 200,
+      "finalUrl": "https://sdbon.boardsofnursing.org/licenselookup",
+      "title": "",
+      "formElements": 0,
+      "automatedAccessBlocked": true,
+      "error": null
+    },
+    {
+      "url": "https://search.dca.ca.gov/",
+      "httpStatus": 200,
+      "finalUrl": "https://search.dca.ca.gov/",
+      "title": "Search - DCA",
+      "formElements": 12,
+      "automatedAccessBlocked": false,
+      "error": null
+    },
+    {
+      "url": "https://search.dca.ca.gov/?BD=800&TP=8002",
+      "httpStatus": 200,
+      "finalUrl": "https://search.dca.ca.gov/?BD=800&TP=8002",
+      "title": "Search - DCA",
+      "formElements": 12,
+      "automatedAccessBlocked": false,
+      "error": null
+    },
+    {
+      "url": "https://search.medicallicensing.vermont.gov/",
+      "httpStatus": 200,
+      "finalUrl": "https://search.medicallicensing.vermont.gov/",
+      "title": "Verify Public Search",
+      "formElements": 0,
+      "automatedAccessBlocked": false,
+      "error": null
+    },
+    {
+      "url": "https://secure.professionals.vermont.gov/prweb/PRServletCustom/V9csDxL3sXkkjMC_FR2HrA%5B%5B*/!STANDARD?UserIdentifier=LicenseLookupGuestUser",
+      "httpStatus": 303,
+      "finalUrl": "https://secure.professionals.vermont.gov/prweb/PRServletCustom/app/NGLPGuestUser/V9csDxL3sXkkjMC_FR2HrA*/!STANDARD",
+      "title": "",
+      "formElements": 0,
+      "automatedAccessBlocked": false,
+      "error": "Request failed or timed out"
+    },
+    {
+      "url": "https://secure.utah.gov/llv/search/index.html",
+      "httpStatus": 0,
+      "finalUrl": "https://secure.utah.gov/llv/search/index.html",
+      "title": "",
+      "formElements": 0,
+      "automatedAccessBlocked": false,
+      "error": "Request failed or timed out"
+    },
+    {
+      "url": "https://txbn.boardsofnursing.org/licenselookup",
+      "httpStatus": 200,
+      "finalUrl": "https://txbn.boardsofnursing.org/licenselookup",
+      "title": "",
+      "formElements": 0,
+      "automatedAccessBlocked": true,
+      "error": null
+    },
+    {
+      "url": "https://verify.llronline.com/LicLookup/Med/Med.aspx?div=16",
+      "httpStatus": 302,
+      "finalUrl": "https://verify.llronline.com/LicLookup/Med/Med.aspx",
+      "title": "",
+      "formElements": 0,
+      "automatedAccessBlocked": false,
+      "error": "Request failed or timed out"
+    },
+    {
+      "url": "https://verify.llronline.com/LicLookup/Nurse/Nurse.aspx?div=17",
+      "httpStatus": 302,
+      "finalUrl": "https://verify.llronline.com/LicLookup/Nurse/Nurse.aspx",
+      "title": "",
+      "formElements": 0,
+      "automatedAccessBlocked": false,
+      "error": "Request failed or timed out"
+    },
+    {
+      "url": "https://wahelms.my.site.com/s/license-search",
+      "httpStatus": 200,
+      "finalUrl": "https://wahelms.my.site.com/s/license-search",
+      "title": "WA DOH HELMS",
+      "formElements": 0,
+      "automatedAccessBlocked": true,
+      "error": null
+    },
+    {
+      "url": "https://web1.ky.gov/GenSearch/LicenseSearch.aspx?AGY=5",
+      "httpStatus": 200,
+      "finalUrl": "https://web1.ky.gov/GenSearch/LicenseSearch.aspx?AGY=5",
+      "title": "Kentucky: GenSearch",
+      "formElements": 11,
+      "automatedAccessBlocked": false,
+      "error": null
+    },
+    {
+      "url": "https://wvbom.wv.gov/public/search/index.asp",
+      "httpStatus": 200,
+      "finalUrl": "https://wvbom.wv.gov/public/search/index.asp",
+      "title": "Search - WV Board of Medicine",
+      "formElements": 19,
+      "automatedAccessBlocked": false,
+      "error": null
+    },
+    {
+      "url": "https://wvpn.boardsofnursing.org/licenselookup",
+      "httpStatus": 200,
+      "finalUrl": "https://wvpn.boardsofnursing.org/licenselookup",
+      "title": "",
+      "formElements": 0,
+      "automatedAccessBlocked": true,
+      "error": null
+    },
+    {
+      "url": "https://wvrn.boardsofnursing.org/licenselookup",
+      "httpStatus": 200,
+      "finalUrl": "https://wvrn.boardsofnursing.org/licenselookup",
+      "title": "",
+      "formElements": 0,
+      "automatedAccessBlocked": true,
+      "error": null
+    },
+    {
+      "url": "https://www.abn.alabama.gov/aprn/",
+      "httpStatus": 200,
+      "finalUrl": "https://www.abn.alabama.gov/aprn/",
+      "title": "APRN \u2013 Alabama Board of Nursing",
+      "formElements": 1,
+      "automatedAccessBlocked": false,
+      "error": null
+    },
+    {
+      "url": "https://www.certificationmatters.org/find-my-doctor/",
+      "httpStatus": 403,
+      "finalUrl": "https://www.certificationmatters.org/find-my-doctor/",
+      "title": "Just a moment...",
+      "formElements": 0,
+      "automatedAccessBlocked": true,
+      "error": null
+    },
+    {
+      "url": "https://www.commerce.alaska.gov/cbp/main/Search/Professional",
+      "httpStatus": 403,
+      "finalUrl": "https://www.commerce.alaska.gov/cbp/main/Search/Professional",
+      "title": "alaska.gov",
+      "formElements": 0,
+      "automatedAccessBlocked": true,
+      "error": null
+    },
+    {
+      "url": "https://www.elicense.ct.gov/Lookup/LicenseLookup.aspx",
+      "httpStatus": 200,
+      "finalUrl": "https://www.elicense.ct.gov/Lookup/LicenseLookup.aspx",
+      "title": "eLicense Online",
+      "formElements": 22,
+      "automatedAccessBlocked": false,
+      "error": null
+    },
+    {
+      "url": "https://www.kansas.gov/ssrv-ksbhada/search.html",
+      "httpStatus": 200,
+      "finalUrl": "https://www.kansas.gov/ssrv-ksbhada/search.html",
+      "title": "Kansas Board of Healing Arts - Licensee & Registrant Profile Search",
+      "formElements": 7,
+      "automatedAccessBlocked": false,
+      "error": null
+    },
+    {
+      "url": "https://www.mbp.state.md.us/bpqapp/",
+      "httpStatus": 200,
+      "finalUrl": "https://www.mbp.state.md.us/bpqapp/",
+      "title": "MBP Practitioner Search",
+      "formElements": 9,
+      "automatedAccessBlocked": false,
+      "error": null
+    },
+    {
+      "url": "https://www.medicalboard.ok.gov/s/license-lookup",
+      "httpStatus": 200,
+      "finalUrl": "https://www.medicalboard.ok.gov/s/license-lookup",
+      "title": "Oklahoma Medical board",
+      "formElements": 0,
+      "automatedAccessBlocked": true,
+      "error": null
+    },
+    {
+      "url": "https://www.ndbom.org/public/find_verify/verify.asp",
+      "httpStatus": 200,
+      "finalUrl": "https://www.ndbom.org/verify/",
+      "title": "Verify License Status - ND Board of Medicine",
+      "formElements": 11,
+      "automatedAccessBlocked": false,
+      "error": null
+    },
+    {
+      "url": "https://www.nebraska.gov/LISSearch/search.cgi?new=1&stype=I",
+      "httpStatus": 200,
+      "finalUrl": "https://www.nebraska.gov/LISSearch/search.cgi?new=1&stype=I",
+      "title": "HHS License Search",
+      "formElements": 14,
+      "automatedAccessBlocked": false,
+      "error": null
+    },
+    {
+      "url": "https://www.nursys.com/LQC/LQCTerms.aspx",
+      "httpStatus": 302,
+      "finalUrl": "https://www.nursys.com/LQC/LQCTerms.aspx",
+      "title": "",
+      "formElements": 0,
+      "automatedAccessBlocked": false,
+      "error": "Request failed or timed out"
+    },
+    {
+      "url": "https://www.pals.pa.gov/pages/search.html",
+      "httpStatus": 200,
+      "finalUrl": "https://www.pals.pa.gov/pages/search.html",
+      "title": "",
+      "formElements": 24,
+      "automatedAccessBlocked": false,
+      "error": null
+    },
+    {
+      "url": "https://www.pfr.maine.gov/ALMSOnline/ALMSQuery/SearchIndividual.aspx?Board=1310",
+      "httpStatus": 302,
+      "finalUrl": "https://www.pfr.maine.gov/ALMSOnline/ALMSQuery/SearchIndividual.aspx",
+      "title": "",
+      "formElements": 0,
+      "automatedAccessBlocked": false,
+      "error": "Request failed or timed out"
+    },
+    {
+      "url": "https://www.pfr.maine.gov/ALMSOnline/ALMSQuery/SearchIndividual.aspx?Board=376",
+      "httpStatus": 302,
+      "finalUrl": "https://www.pfr.maine.gov/ALMSOnline/ALMSQuery/SearchIndividual.aspx",
+      "title": "",
+      "formElements": 0,
+      "automatedAccessBlocked": false,
+      "error": "Request failed or timed out"
+    },
+    {
+      "url": "https://wybomv7prod.glsuite.us/GLSuiteWeb/Clients/WYBOM/Public/Licenseesearch.aspx?SearchType=Physician",
+      "httpStatus": 403,
+      "finalUrl": "https://wybomv7prod.glsuite.us/GLSuiteWeb/Clients/WYBOM/Public/Licenseesearch.aspx?SearchType=Physician",
+      "title": "Azure WAF",
+      "formElements": 0,
+      "automatedAccessBlocked": false,
+      "error": null
+    }
+  ]
+}

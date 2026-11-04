@@ -965,3 +965,24 @@ summary:focus-visible {
     padding-top: 33px;
   }
 }
+
+.lookup-access {
+  color: var(--teal, #075e69);
+  font-size: 0.8rem;
+  font-weight: 700;
+  margin: 0.4rem 0;
+}
+.lookup-review-note {
+  border-left: 3px solid #be8b36;
+  background: #fff8e8;
+  color: #614819;
+  padding: 0.75rem;
+  font-size: 0.85rem;
+  line-height: 1.5;
+}
+.lookup-fallback {
+  display: block;
+  margin-top: 0.75rem;
+  font-size: 0.85rem;
+  color: var(--teal, #075e69);
+}

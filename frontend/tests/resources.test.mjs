@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import { after, test } from "node:test";
 import { createServer } from "vite";
+import { readFileSync } from "node:fs";
 
 const server = await createServer({
   server: { middlewareMode: true, hmr: false, ws: false },
@@ -119,15 +120,78 @@ test("invalid and mismatched URL parameters safely resolve to available sources"
   );
 });
 test("Nursys is available only for nursing; Texas has profession-specific lookup pages", () => {
-  assert.ok(getResources("rn", "TX").some((s) => s.id === "tx-nursing-lookup"));
+  assert.equal(
+    getResources("rn", "TX")[0].url,
+    "https://txbn.boardsofnursing.org/licenselookup",
+  );
   assert.match(
     getResources("md", "TX")[0].url,
-    /tmb\.texas\.gov\/index.php\/resources\/for-the-public\/look-up-a-license/,
+    /profile\.tmb\.state\.tx\.us\/Search.aspx/,
   );
   for (const [state] of states) {
-    assert.ok(getResources("aprn", state).some((s) => s.id === "nursys"));
+    assert.ok(
+      getResources("aprn", state).some(
+        (s) =>
+          s.id === "nursys" ||
+          s.url === "https://www.nursys.com/LQC/LQCTerms.aspx",
+      ),
+    );
     assert.ok(getResources("md", state).every((s) => s.id !== "nursys"));
   }
+});
+test("every state and profession defaults to a reviewed search route, with explicit board-outage exceptions", () => {
+  const catalog = JSON.parse(
+    readFileSync(new URL("../src/data/direct-lookups.json", import.meta.url)),
+  );
+  assert.equal(Object.keys(catalog).length, 51);
+  for (const [state] of states) {
+    for (const profession of ["rn", "pn", "aprn", "md"]) {
+      const primary = getResources(profession, state)[0];
+      const entry =
+        catalog[state][profession === "md" ? "md" : profession] ||
+        catalog[state].nursing;
+      assert.equal(
+        primary.url,
+        entry.url,
+        `${state}/${profession} must use the audited route`,
+      );
+      assert.equal(primary.provenanceUrl, entry.sourceUrl);
+      assert.match(primary.url, /^https:\/\//);
+      assert.match(primary.reviewedOn, /^\d{4}-\d{2}-\d{2}$/);
+      assert.ok(primary.searchMode);
+      assert.ok(primary.description.length > 30);
+      assert.notEqual(primary.kind, "board");
+      assert.notEqual(primary.kind, "directory");
+      assert.equal(
+        primary.kind === "guidance",
+        state === "AL" && profession === "aprn",
+      );
+    }
+  }
+});
+test("split nursing boards, portal migrations and required entry steps stay accurate", () => {
+  assert.equal(
+    getResources("pn", "LA")[0].url,
+    "https://www.nursys.com/LQC/LQCTerms.aspx",
+  );
+  assert.match(getResources("rn", "LA")[0].url, /lsbn\.boardsofnursing/);
+  assert.match(getResources("pn", "WV")[0].url, /wvpn\.boardsofnursing/);
+  assert.match(getResources("aprn", "WV")[0].url, /wvrn\.boardsofnursing/);
+  assert.equal(getResources("rn", "AZ")[0].searchMode, "terms");
+  assert.match(getResources("rn", "WY")[0].url, /nursys/);
+  assert.match(getResources("rn", "KS")[0].url, /portal\.egov\.ksbn\.ks\.gov/);
+  assert.equal(
+    getResources("rn", "MA")[0].url,
+    "https://checkahealthlicense.mass.gov/search",
+  );
+  assert.match(getResources("md", "IA")[0].url, /#\/license\/license_query/);
+  assert.equal(
+    getResources("md", "WA")[0].url,
+    "https://wahelms.my.site.com/s/license-search",
+  );
+  assert.match(getResources("aprn", "AL")[0].description, /outage/);
+  assert.equal(getResources("ancc", "")[0].searchMode, "signin");
+  assert.equal(getResources("aanpcb", "")[0].searchMode, "request");
 });
 test("embedding requires explicit approval and review evidence", () => {
   const source = getResources("rn", "TX")[0];

@@ -21,8 +21,7 @@ for all 50 U.S. states and the District of Columbia.
   search links preserve multiple selected states and the state-name filter.
 
 The public lookup directory does not automatically verify clinician license status. The private workspace can record a reviewer’s official-source check, with a source URL and date. Most state
-resources are board websites with their own verification links. Availability and
-coverage vary. Always review the current record and notices on the official site.
+resources now default to direct search forms or their required official entry portals. Terms, sign-in, paid requests, and known review limitations are labeled. Always review the current record and notices on the official site. See [the lookup audit](docs/lookup-audit.md).
 
 Embedding is supported in the UI only for individually approved sources. Every
 current source opens externally because both permission and working cross-origin
@@ -74,7 +73,7 @@ remain future work, requiring appropriate official API/data permissions.
 
 ## Sources and maintenance
 
-Directory references were reviewed October 28, 2026:
+Direct lookup routes were reviewed November 4, 2026; the original board contact directories were assembled October 28, 2026:
 
 - [NCSBN nursing board directory](https://www.ncsbn.org/membership/us-members/contact-bon.page)
 - [FSMB medical board directory](https://www.fsmb.org/contact-a-state-medical-board)

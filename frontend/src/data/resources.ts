@@ -1,5 +1,19 @@
 import nursingBoards from "./nursing-boards.json";
 import medicalBoards from "./medical-boards.json";
+import lookupData from "./direct-lookups.json";
+
+type Lookup = {
+  url: string;
+  sourceUrl: string;
+  mode: string;
+  instructions: string;
+  reviewedOn: string;
+  reviewNote?: string;
+};
+const directLookups = lookupData as Record<
+  string,
+  { nursing: Lookup; md: Lookup; pn?: Lookup; aprn?: Lookup }
+>;
 
 export const states = [
   ["AL", "Alabama"],
@@ -115,6 +129,8 @@ export type Resource = {
   description: string;
   provenanceUrl: string;
   reviewedOn: string;
+  searchMode?: string;
+  reviewNote?: string;
   embedding: {
     status: "external" | "approved";
     reason: string;
@@ -135,7 +151,8 @@ const nursys: Resource = {
   description:
     "National nursing license and discipline lookup for participating boards. State and license-type coverage varies; select the state on Nursys too. Read its current data notices and terms.",
   provenanceUrl: "https://www.nursys.com/LQC/LQCTerms.aspx",
-  reviewedOn: "2026-10-28",
+  reviewedOn: "2026-11-04",
+  searchMode: "terms",
   embedding: {
     status: "external",
     reason:
@@ -146,33 +163,36 @@ export const certifications: Resource[] = [
   {
     id: "amcb",
     name: "AMCB — Verify a Midwife",
+    searchMode: "search",
     kind: "lookup",
     url: "https://ams.amcbmidwife.org/amcbssa/f?p=AMCBSSA:17800",
     provenanceUrl: "https://www.amcbmidwife.org/for-consumers",
-    reviewedOn: "2026-10-28",
+    reviewedOn: "2026-11-04",
     embedding: external,
     description:
-      "Check Certified Nurse-Midwife (CNM) or Certified Midwife (CM) certification using AMCB’s Verify a Midwife link. This is national certification; check state practice authorization separately. AMCB does not verify the CPM credential.",
+      "Search AMCB by name or CNM/CM certification number. AMCB states that its instant directory is not primary-source verification; an official letter requires its separate purchase process. Check state practice authorization separately. AMCB does not verify the CPM credential.",
   },
   {
     id: "ancc",
     name: "ANCC — Certification verification",
+    searchMode: "signin",
     kind: "guidance",
-    url: "https://www.nursingworld.org/certification/our-certifications/verification/",
+    url: "https://certification.nursingworld.org/verify",
     provenanceUrl:
       "https://www.nursingworld.org/certification/our-certifications/verification/",
-    reviewedOn: "2026-10-28",
+    reviewedOn: "2026-11-04",
     embedding: external,
     description:
-      "Official ANCC verification instructions for nursing and nurse practitioner certifications. Public inquiries go through ANCC Customer Care; requests and fees depend on the requester. This is not a public instant-search database.",
+      "Open ANCC’s certification verification portal. ANCC account sign-in is required; follow the requester options and current fee instructions. This is not an anonymous instant-search database.",
   },
   {
     id: "nccpa",
     name: "NCCPA — Verify PA-C",
+    searchMode: "search",
     kind: "lookup",
     url: "https://portal.nccpa.net/verifypac",
     provenanceUrl: "https://portal.nccpa.net/verifypac",
-    reviewedOn: "2026-10-28",
+    reviewedOn: "2026-11-04",
     embedding: external,
     description:
       "Official physician assistant board-certification lookup, including reportable NCCPA disciplinary actions. PA certification is separate from the state license.",
@@ -180,21 +200,23 @@ export const certifications: Resource[] = [
   {
     id: "aanpcb",
     name: "NPCB / AANPCB — NP certification verification",
+    searchMode: "request",
     kind: "guidance",
-    url: "https://www.aanpcert.org/verify",
+    url: "https://candidateportal.aanpcert.org/verification/select",
     provenanceUrl: "https://www.aanpcert.org/verify",
-    reviewedOn: "2026-10-28",
+    reviewedOn: "2026-11-04",
     embedding: external,
     description:
-      "Official nurse practitioner certification verification services from the certification board at aanpcert.org. Choose the appropriate employer, state-board or general-public verification route. Employer verification may require a certification number and payment; follow the current instructions.",
+      "Official employer verification order form. Requires the NP’s identifying information, a signed release and payment under the board’s current instructions. This is a paid verification request, not a free public license search.",
   },
   {
     id: "abms",
     name: "ABMS — Certification Matters",
+    searchMode: "search",
     kind: "lookup",
     url: "https://www.certificationmatters.org/find-my-doctor/",
     provenanceUrl: "https://www.certificationmatters.org/faqs/",
-    reviewedOn: "2026-10-28",
+    reviewedOn: "2026-11-04",
     embedding: external,
     description:
       "Consumer physician board-certification search for ABMS member boards. For professional credentialing or official verification reports, follow the site’s ABMS Solutions guidance. Board certification is separate from medical licensure.",
@@ -221,7 +243,7 @@ export function getResources(
       kind: "directory",
       url: "https://www.fsmb.org/contact-a-state-medical-board",
       provenanceUrl: "https://www.fsmb.org/contact-a-state-medical-board",
-      reviewedOn: "2026-10-28",
+      reviewedOn: "2026-11-04",
       description: `Find ${name} in the official federation’s directory if a board link has moved. MD resources are shown; DO may have a separate board.`,
       embedding: external,
     };
@@ -234,17 +256,13 @@ export function getResources(
                 state === "TX"
                   ? "Texas Medical Board"
                   : `${name} physician licensing board`,
-              url:
-                state === "TX"
-                  ? "https://www.tmb.texas.gov/index.php/resources/for-the-public/look-up-a-license"
-                  : board.url,
-              kind: state === "TX" ? ("lookup" as const) : ("board" as const),
-              provenanceUrl: board.provenanceUrl,
-              reviewedOn: "2026-10-28",
-              description:
-                state === "TX"
-                  ? "Use the Texas Medical Board’s Look Up a License page to access physician profiles."
-                  : `Official board website. Follow its license lookup or verification link.${board.status === "directory-listed" ? " Listed by FSMB; direct availability could not be confirmed during review." : ""}`,
+              url: directLookups[state].md.url,
+              kind: "lookup" as const,
+              provenanceUrl: directLookups[state].md.sourceUrl,
+              reviewedOn: directLookups[state].md.reviewedOn,
+              searchMode: directLookups[state].md.mode,
+              reviewNote: directLookups[state].md.reviewNote,
+              description: directLookups[state].md.instructions,
               embedding: external,
             },
           ]
@@ -252,6 +270,13 @@ export function getResources(
       directory,
     ];
   }
+  const nursingEntry = directLookups[state];
+  const nursingLookup =
+    (profession === "pn"
+      ? nursingEntry.pn
+      : profession === "aprn"
+        ? nursingEntry.aprn
+        : undefined) || nursingEntry.nursing;
   const boards = nursingBoards
     .filter((b) => b.label === name)
     .filter((b) => {
@@ -260,33 +285,26 @@ export function getResources(
       return profession === "pn" ? practical : !practical;
     });
   return [
-    ...boards.map((board, i): Resource => ({
-      id: `${state}-nursing-${i}`,
-      name: board.name,
-      kind: "board",
-      url: board.url,
-      provenanceUrl: board.provenanceUrl,
-      reviewedOn: "2026-10-28",
-      embedding: external,
-      description: `Official state board website. Follow its license verification link.${profession === "aprn" ? " Check advanced-practice authorization separately from the RN license." : ""}`,
-    })),
-    ...(state === "TX"
-      ? [
-          {
-            id: "tx-nursing-lookup",
-            name: "Texas nursing license verification",
-            kind: "lookup" as const,
-            url: "https://txbn.boardsofnursing.org/licenselookup",
-            provenanceUrl:
-              "https://www.bon.texas.gov/pdfs/newsletter_pdfs/2022/January%202022%20Bulletin%20web.pdf",
-            reviewedOn: "2026-10-28",
-            description:
-              "Texas Board of Nursing’s public license lookup portal, linked in its official bulletin. Use the board website if the portal is unavailable.",
-            embedding: external,
-          },
-        ]
-      : []),
-    nursys,
+    ...boards.map((board, i): Resource => {
+      const lookup = nursingLookup;
+      return {
+        id: `${state}-nursing-${i}`,
+        name: board.name,
+        kind: lookup.mode === "notice" ? "guidance" : "lookup",
+        url: lookup.url,
+        provenanceUrl: lookup.sourceUrl,
+        reviewedOn: lookup.reviewedOn,
+        searchMode: lookup.mode,
+        reviewNote: lookup.reviewNote,
+        embedding: external,
+        description:
+          lookup.instructions +
+          (profession === "aprn" && lookup.mode !== "notice"
+            ? " Review the advanced-practice authorization as well as the RN license; portal coverage varies."
+            : ""),
+      };
+    }),
+    ...(nursingLookup.url === nursys.url ? [] : [nursys]),
     {
       id: "ncsbn-directory",
       name: "NCSBN nursing board directory",
@@ -294,7 +312,7 @@ export function getResources(
       url: "https://www.ncsbn.org/membership/us-members/contact-bon.page",
       provenanceUrl:
         "https://www.ncsbn.org/membership/us-members/contact-bon.page",
-      reviewedOn: "2026-10-28",
+      reviewedOn: "2026-11-04",
       embedding: external,
       description: `Find ${name} in NCSBN’s directory if a board website link has moved.`,
     },
