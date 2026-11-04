@@ -100,6 +100,8 @@ test("self-hosted sign-in enforces identity, origin, cookie, isolation, logout a
       (await call("/login", { method: "POST", body: "" })).status,
       403,
     );
+    const loginPage = await call("/login");
+    assert.equal(loginPage.headers.get("referrer-policy"), "same-origin");
     const login = await call("/login", {
       method: "POST",
       headers: { origin: "http://127.0.0.1:8080" },
