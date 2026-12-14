@@ -7,6 +7,7 @@
   "scripts": {
     "dev": "npm --prefix frontend run dev",
     "build": "npm --prefix frontend run build && node scripts/build-worker.mjs",
+    "build:demo": "npm --prefix frontend run build -- --mode portfolio --base ./ --outDir ../dist/portfolio --emptyOutDir",
     "test": "npm --prefix frontend test && node --test worker/tests/*.test.mjs && npm run test:selfhost",
     "db:generate": "drizzle-kit generate",
     "start": "node --env-file-if-exists=.env selfhost/server.mjs",

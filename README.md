@@ -3,6 +3,12 @@
 A simple path to official nursing and physician license-verification resources
 for all 50 U.S. states and the District of Columbia.
 
+## Live demo
+
+[Open the PreceptorVerify demo](https://poudelsv.github.io/preceptorverify/) to filter the public directory by profession and state, then open official lookup resources. The GitHub Pages build includes the public directory only. The private application and file workspace requires the server and sign-in.
+
+Run `npm ci` and `npm run build:demo` to build the static demo into `dist/portfolio/`. GitHub Pages serves that build from the root of the `gh-pages` branch.
+
 ## Application features
 
 - Select profession (RN, LPN/LVN, APRN/NP or physician MD), issuing state and source.
